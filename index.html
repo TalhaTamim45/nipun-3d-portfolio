@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sayed Khan Nipun — Nutrition &amp; Food Engineering Portfolio</title>
+  <meta name="description" content="Interactive 3D Portfolio of Sayed Khan Nipun — Nutrition and Food Engineering undergraduate at Daffodil International University (CGPA 3.93)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Real-time 3D WebGL Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Fruit Name Tooltip (Desktop Hover + Mobile Tap) -->
+  <div id="fruit-tooltip" class="fruit-tooltip" aria-live="polite">
+    <span class="ft-dot" id="ft-dot"></span>
+    <span class="ft-text">
+      <strong id="ft-name">Mango</strong>
+      <small id="ft-nutrient">Vitamin A &amp; C</small>
+    </span>
+  </div>
+
+  <!-- Custom Desktop Magnetic Cursor (auto-hidden on touch screens) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <a href="#hero" class="brand">
+      <span class="brand-dot"></span>
+      <span>SKN<span class="accent">.nfe</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span>Seeking Student Associate Position · DIU 7th Semester</span>
+          </div>
+
+          <h1 class="hero-title">
+            SAYED KHAN <span class="gradient-text">NIPUN</span>
+          </h1>
+          <p class="hero-subtitle">Nutrition and Food Engineering Student</p>
+          <p class="hero-summary">
+            Motivated undergraduate student of Nutrition and Food Engineering at
+            <strong>Daffodil International University</strong> with strong communication,
+            leadership, and teamwork skills. Active in university events, club activities,
+            and community service.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric-card tilt-card">
+              <span class="metric-value">3.93</span>
+              <span class="metric-label">B.Sc. CGPA (7th Sem)</span>
+            </div>
+            <div class="metric-card tilt-card">
+              <span class="metric-value">5.00</span>
+              <span class="metric-label">HSC &amp; SSC GPA</span>
+            </div>
+            <div class="metric-card tilt-card">
+              <span class="metric-value">2025–26</span>
+              <span class="metric-label">Food Dev Competitions</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn-primary">Get in Touch</a>
+            <a href="https://www.linkedin.com/in/sayedkhan-nipun-0bb93b40a" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn Profile ↗</a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Profile Stage -->
+        <div class="hero-stage" id="hero-stage">
+          <div class="profile-3d-card tilt-card" id="profile-card">
+            <div class="card-glare"></div>
+            <div class="avatar-ring">
+              <img src="avatar.jpg" alt="Sayed Khan Nipun" class="avatar-img" />
+            </div>
+            <div class="profile-meta">
+              <h2>Sayed Khan Nipun</h2>
+              <p>Uttarkhan, Uttara, Dhaka</p>
+            </div>
+            <div class="profile-chips">
+              <span>NFE Club</span>
+              <span>SkillUp Club</span>
+              <span>3 Languages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="section">
+      <div class="section-head">
+        <span class="section-kicker">Academic Trajectory</span>
+        <h2>Education</h2>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card tilt-card featured">
+          <div class="card-glare"></div>
+          <div class="edu-top">
+            <span class="year-pill">2024 – Present</span>
+            <span class="gpa-badge">CGPA 3.93</span>
+          </div>
+          <h3>B.Sc. in Nutrition and Food Engineering</h3>
+          <p class="inst">Daffodil International University</p>
+          <p class="detail">Currently in 7th Semester · Consistent top academic standing</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="--target: 98.25%"></div>
+          </div>
+        </article>
+
+        <article class="edu-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="edu-top">
+            <span class="year-pill">2020 – 2022</span>
+            <span class="gpa-badge">GPA 5.00</span>
+          </div>
+          <h3>Higher Secondary Certificate (HSC)</h3>
+          <p class="inst">Uttara High School and College</p>
+          <p class="detail">Achieved perfect 5.00 GPA</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="--target: 100%"></div>
+          </div>
+        </article>
+
+        <article class="edu-card tilt-card">
+          <div class="card-glare"></div>
+          <div class="edu-top">
+            <span class="year-pill">2018 – 2020</span>
+            <span class="gpa-badge">GPA 5.00</span>
+          </div>
+          <h3>Secondary School Certificate (SSC)</h3>
+          <p class="inst">Uttarkhan Collegiate School</p>
+          <p class="detail">Achieved perfect 5.00 GPA</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="--target: 100%"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, CLUBS & ACHIEVEMENTS -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <span class="section-kicker">Impact &amp; Leadership</span>
+        <h2>Experience, Clubs &amp; Achievements</h2>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter activities">
+        <button class="filter-btn active" data-filter="all" type="button">All (7)</button>
+        <button class="filter-btn" data-filter="volunteer" type="button">Volunteer (3)</button>
+        <button class="filter-btn" data-filter="club" type="button">Clubs (2)</button>
+        <button class="filter-btn" data-filter="achievement" type="button">Achievements (2)</button>
+      </div>
+
+      <div class="bento-grid" id="activity-grid">
+        <article class="bento-card tilt-card" data-category="volunteer">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag volunteer">Volunteer</span>
+            <span class="year">2026</span>
+          </div>
+          <h3>Food Distribution Volunteer</h3>
+          <p class="org">NFE Day 2026, Daffodil International University</p>
+          <p class="desc">Coordinated food distribution logistics and attendee support during the departmental flagship event.</p>
+        </article>
+
+        <article class="bento-card tilt-card" data-category="volunteer">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag volunteer">Volunteer</span>
+            <span class="year">2026</span>
+          </div>
+          <h3>Food Packaging Volunteer</h3>
+          <p class="org">13th Convocation, Daffodil International University</p>
+          <p class="desc">Managed hygienic food packaging and team coordination for graduates and guests at the 13th Convocation.</p>
+        </article>
+
+        <article class="bento-card tilt-card" data-category="volunteer">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag volunteer">Volunteer</span>
+            <span class="year">2024</span>
+          </div>
+          <h3>Food Distribution Volunteer</h3>
+          <p class="org">Flood Relief Program</p>
+          <p class="desc">Participated in community relief efforts, organizing and delivering essential food supplies to flood-affected communities.</p>
+        </article>
+
+        <article class="bento-card tilt-card" data-category="achievement">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag achievement">Achievement</span>
+            <span class="year">2026</span>
+          </div>
+          <h3>Certificate of Participation</h3>
+          <p class="org">Innovative Food Product Development Competition 2026</p>
+          <p class="desc">Competed in developing innovative, nutrition-focused food product concepts.</p>
+        </article>
+
+        <article class="bento-card tilt-card" data-category="achievement">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag achievement">Achievement</span>
+            <span class="year">2025</span>
+          </div>
+          <h3>Certificate of Participation</h3>
+          <p class="org">Innovative Food Product Development Competition 2025</p>
+          <p class="desc">Recognized for active participation in food product innovation and formulation challenges.</p>
+        </article>
+
+        <article class="bento-card tilt-card" data-category="club">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag club">Club Activity</span>
+            <span class="year">Active</span>
+          </div>
+          <h3>General Member</h3>
+          <p class="org">SkillUp Club, Daffodil International University</p>
+          <p class="desc">Engaging in professional skill-building workshops, leadership sessions, and campus events.</p>
+        </article>
+
+        <article class="bento-card tilt-card" data-category="club">
+          <div class="card-glare"></div>
+          <div class="bento-head">
+            <span class="tag club">Club Activity</span>
+            <span class="year">Active</span>
+          </div>
+          <h3>General Member</h3>
+          <p class="org">NFE Club, Daffodil International University</p>
+          <p class="desc">Contributing to Nutrition and Food Engineering departmental programs and student initiatives.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS & LANGUAGES -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <span class="section-kicker">Capabilities</span>
+        <h2>Skills &amp; Languages</h2>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skill-panel tilt-card">
+          <div class="card-glare"></div>
+          <h3>Technical Skills</h3>
+          <div class="chip-group">
+            <span class="skill-chip">MS Word</span>
+            <span class="skill-chip">PowerPoint</span>
+            <span class="skill-chip">Excel</span>
+          </div>
+        </div>
+
+        <div class="skill-panel tilt-card">
+          <div class="card-glare"></div>
+          <h3>Soft Skills</h3>
+          <div class="chip-group">
+            <span class="skill-chip">Communication</span>
+            <span class="skill-chip">Teaching</span>
+            <span class="skill-chip">Leadership</span>
+            <span class="skill-chip">Teamwork</span>
+            <span class="skill-chip">Quick Learner</span>
+          </div>
+        </div>
+
+        <div class="skill-panel tilt-card">
+          <div class="card-glare"></div>
+          <h3>Languages</h3>
+          <div class="chip-group">
+            <span class="skill-chip lang">Bangla <small>Native</small></span>
+            <span class="skill-chip lang">English <small>Proficient</small></span>
+            <span class="skill-chip lang">Arabic <small>Reading</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & REFERENCE -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <span class="section-kicker">Connect</span>
+        <h2>Contact &amp; Reference</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card tilt-card">
+          <div class="card-glare"></div>
+          <h3>Direct Contact</h3>
+          <div class="contact-list">
+            <button class="contact-item copy-btn" data-copy="01608237481" type="button">
+              <span class="c-label">Phone</span>
+              <span class="c-val">01608237481</span>
+              <span class="c-action">Copy</span>
+            </button>
+            <button class="contact-item copy-btn" data-copy="nipun242-34-337@diu.edu.bd" type="button">
+              <span class="c-label">Email</span>
+              <span class="c-val">nipun242-34-337@diu.edu.bd</span>
+              <span class="c-action">Copy</span>
+            </button>
+            <div class="contact-item">
+              <span class="c-label">Address</span>
+              <span class="c-val">Uttarkhan, Uttara, Dhaka</span>
+            </div>
+            <a class="contact-item link" href="https://www.linkedin.com/in/sayedkhan-nipun-0bb93b40a" target="_blank" rel="noopener noreferrer">
+              <span class="c-label">LinkedIn</span>
+              <span class="c-val">linkedin.com/in/sayedkhan-nipun-0bb93b40a</span>
+              <span class="c-action">Open ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card tilt-card">
+          <div class="card-glare"></div>
+          <h3>Academic Reference</h3>
+          <div class="ref-box">
+            <p class="ref-name">Hasin Rahman</p>
+            <p class="ref-inst">Daffodil International University</p>
+            <div class="ref-actions">
+              <button class="copy-btn mini-pill" data-copy="01303728464" type="button">01303728464 · Copy</button>
+              <button class="copy-btn mini-pill" data-copy="hasinrahmanahmed@gmail.com" type="button">hasinrahmanahmed@gmail.com · Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Sayed Khan Nipun · Nutrition &amp; Food Engineering, DIU</p>
+  </footer>
+
+  <!-- Mobile Bottom Dock Navigation -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#hero">Home</a>
+    <a href="#education">Edu</a>
+    <a href="#experience">Impact</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
